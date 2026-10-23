@@ -207,7 +207,8 @@ namespace OnlineMaps
             else roofTriangles.Clear();
 
             GeoRect rect = map.buffer.GetCorners().rightFixed;
-            float elevationScale = ElevationManagerBase.GetElevationScale(rect, control.elevationManager);
+            // Use this map, not the global overview map, when no elevation manager is attached.
+            float elevationScale = control.elevationManager ? control.elevationManager.GetElevationScale(rect) : ElevationManagerBase.GetElevationScale(control, rect);
             baseHeight *= elevationScale;
             roofHeight *= elevationScale;
 

@@ -348,7 +348,7 @@ RectTransform:
   m_GameObject: {fileID: 114824275}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 78904648}
@@ -356,7 +356,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 207, y: 576}
+  m_AnchoredPosition: {x: 401, y: 578}
   m_SizeDelta: {x: 300, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &114824277
@@ -1532,7 +1532,7 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.3
+  near clip plane: 0.01
   far clip plane: 100
   field of view: 40
   orthographic: 0
@@ -1540,7 +1540,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 128
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -2008,7 +2008,7 @@ GameObject:
   - component: {fileID: 534705161}
   - component: {fileID: 534705172}
   - component: {fileID: 534705173}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Map First Person
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2023,13 +2023,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 534705159}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.1764001, y: 0.6847503, z: -0.17640005, w: 0.6847504}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 9.38, y: 0.67, z: -14.92}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 90, z: -9.598}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &534705161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2044,7 +2044,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: OnlineMaps::OnlineMaps.UserLocation
   autoStopUpdateOnInput: 1
   compassThreshold: 5
-  createMarkerInUserLocation: 1
+  createMarkerInUserLocation: 0
   disableEmulatorInPublish: 1
   emulatedCompass: 0
   emulatedLocation:
@@ -2063,7 +2063,7 @@ MonoBehaviour:
   location:
     x: 0
     y: 0
-  restoreAfter: 10
+  restoreAfter: 0
   rotateCameraByCompass: 0
   trueHeading: 0
   updateEmulatedLocationByMarker: 0
@@ -2149,9 +2149,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: OnlineMaps::OnlineMaps.CameraOrbit
   adjustTo: 3
   adjustToGameObject: {fileID: 0}
-  distance: 1000
+  distance: 7
   maxRotationX: 80
-  rotation: {x: 0, y: 0}
+  rotation: {x: 45, y: 0}
   speed: {x: 1, y: 1}
   lockTilt: 0
   lockPan: 0
@@ -2185,7 +2185,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 534705159}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 950ee17c19f816a49bd815a7b0b2be7f, type: 3}
   m_Name: 
@@ -2195,21 +2195,21 @@ MonoBehaviour:
     min: 1
     maxLimit: 100
     minLimit: 1
-  levelHeight: 0.005
+  levelHeight: 3
   generateColliders: 0
   heightScale: 1
   materials:
-  - wall: {fileID: 2100000, guid: 74838a2e59dbb4b7fa55b11196330817, type: 2}
-    roof: {fileID: 2100000, guid: 74838a2e59dbb4b7fa55b11196330817, type: 2}
+  - wall: {fileID: 2100000, guid: 52857822acfc4f10aba95a44b05d5239, type: 2}
+    roof: {fileID: 2100000, guid: 52857822acfc4f10aba95a44b05d5239, type: 2}
     scale: {x: 1, y: 1}
   maxActiveBuildings: 0
   maxBuilding: 0
-  minHeight: 0
+  minHeight: 3
   useColorTag: 0
   useHeightTag: 1
   zoomRange:
     max: 20.999
-    min: 18.961569
+    min: 16
     maxLimit: 20.999
     minLimit: 1
 --- !u!114 &534705168
@@ -2224,7 +2224,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b620559b752ba940a1eb34b10dfde7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: OnlineMaps::OnlineMaps.TileSetControl
-  activeCamera: {fileID: 1061896045}
+  activeCamera: {fileID: 430738980}
   elevationManager: {fileID: 0}
   marker2DMode: 0
   marker2DSize: 100
@@ -2234,7 +2234,7 @@ MonoBehaviour:
   elevationResolution: 32
   markerMaterial: {fileID: 0}
   markerShader: {fileID: -6465566751694194690, guid: e951241f479ccfd4aad367e2bc963f5a, type: 3}
-  sizeInScene: {x: 10, y: 10}
+  sizeInScene: {x: 20, y: 20}
   _width: 4096
   _height: 4096
   colliderType: 1
@@ -2260,7 +2260,7 @@ MonoBehaviour:
   defaultScale: 1
   defaultTexture: {fileID: 2800000, guid: ea7eb0aa8eaab054a91d4219f9719f63, type: 3}
   defaultAlign: 7
-  allowAddMarkerByM: 1
+  allowAddMarkerByM: 0
 --- !u!114 &534705170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2273,77 +2273,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06f2cfe9365da3b4da8d6b60e10f8184, type: 3}
   m_Name: 
   m_EditorClassIdentifier: OnlineMaps::OnlineMaps.Marker3DManager
-  _items:
-  - label: Park
-    range:
-      max: 20.999
-      min: 1
-      maxLimit: 20.999
-      minLimit: 1
-    _enabled: 1
-    _location:
-      x: 11.983159
-      y: 57.69577
-    _rotation: 0
-    _scale: 1
-    expand: 1
-    altitude: 0
-    altitudeType: 1
-    sizeType: 0
-    _prefab: {fileID: 893781904}
-  - label: Pond
-    range:
-      max: 20.999
-      min: 1
-      maxLimit: 20.999
-      minLimit: 1
-    _enabled: 1
-    _location:
-      x: 11.982901
-      y: 57.694662
-    _rotation: 0
-    _scale: 1
-    expand: 1
-    altitude: 0
-    altitudeType: 1
-    sizeType: 0
-    _prefab: {fileID: 893781904}
-  - label: Rohsska
-    range:
-      max: 20.999
-      min: 1
-      maxLimit: 20.999
-      minLimit: 1
-    _enabled: 1
-    _location:
-      x: 11.973322
-      y: 57.700037
-    _rotation: 0
-    _scale: 1
-    expand: 1
-    altitude: 0
-    altitudeType: 1
-    sizeType: 0
-    _prefab: {fileID: 893781904}
-  - label: Corner
-    range:
-      max: 20.999
-      min: 1
-      maxLimit: 20.999
-      minLimit: 1
-    _enabled: 1
-    _location:
-      x: 11.9746
-      y: 57.700911
-    _rotation: 0
-    _scale: 1
-    expand: 1
-    altitude: 0
-    altitudeType: 1
-    sizeType: 0
-    _prefab: {fileID: 893781904}
+  _items: []
   defaultScale: 0.5
-  allowAddMarker3DByN: 1
+  allowAddMarker3DByN: 0
   defaultPrefab: {fileID: 893781904}
 --- !u!114 &534705171
 MonoBehaviour:
@@ -2375,7 +2307,7 @@ MonoBehaviour:
   renderInThread: 0
   resourcesPath: OnlineMapsTiles/{zoom}/{x}/{y}
   streamingAssetsPath: OnlineMapsTiles/{zoom}/{x}/{y}.png
-  showMarkerTooltip: 1
+  showMarkerTooltip: 3
   source: 0
   stopPlayingWhenScriptsCompile: 1
   tooltipBackgroundTexture: {fileID: 2800000, guid: a8d1734e646100c4e83635fecf978e15, type: 3}
@@ -2384,8 +2316,8 @@ MonoBehaviour:
   useSoftwareJPEGDecoder: 0
   _activeTypeSettings: 
   _view:
-    _countTilesX: 4
-    _countTilesY: 4
+    _countTilesX: 8
+    _countTilesY: 8
     _latitude: 57.69414614998834
     _longitude: 11.984417435030895
     _zoom: 20
@@ -3015,71 +2947,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 442db0cd7f5047744a8c79880b32aad0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: OnlineMaps::OnlineMaps.Marker2DManager
-  _items:
-  - label: Park
-    range:
-      max: 20.999
-      min: 1
-      maxLimit: 20.999
-      minLimit: 1
-    _enabled: 1
-    _location:
-      x: 11.983159
-      y: 57.69577
-    _rotation: 0
-    _scale: 3
-    expand: 1
-    align: 7
-    _texture: {fileID: 0}
-  - label: Pond
-    range:
-      max: 20.999
-      min: 1
-      maxLimit: 20.999
-      minLimit: 1
-    _enabled: 1
-    _location:
-      x: 11.982901
-      y: 57.694662
-    _rotation: 0
-    _scale: 3
-    expand: 1
-    align: 7
-    _texture: {fileID: 0}
-  - label: Rohsska
-    range:
-      max: 20.999
-      min: 1
-      maxLimit: 20.999
-      minLimit: 1
-    _enabled: 1
-    _location:
-      x: 11.973322
-      y: 57.700037
-    _rotation: 0
-    _scale: 3
-    expand: 1
-    align: 7
-    _texture: {fileID: 0}
-  - label: Corner
-    range:
-      max: 20.999
-      min: 1
-      maxLimit: 20.999
-      minLimit: 1
-    _enabled: 1
-    _location:
-      x: 11.9746
-      y: 57.700911
-    _rotation: 0
-    _scale: 3
-    expand: 1
-    align: 7
-    _texture: {fileID: 0}
-  defaultScale: 3
-  defaultTexture: {fileID: 2800000, guid: cb649f0e274ec401d88dde15894f5c08, type: 3}
+  _items: []
+  defaultScale: 2
+  defaultTexture: {fileID: 2800000, guid: f1d31ad4d1170434f99947c4dc8d95c4, type: 3}
   defaultAlign: 7
-  allowAddMarkerByM: 1
+  allowAddMarkerByM: 0
 --- !u!114 &753158065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3087,14 +2959,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 753158056}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 06f2cfe9365da3b4da8d6b60e10f8184, type: 3}
   m_Name: 
   m_EditorClassIdentifier: OnlineMaps::OnlineMaps.Marker3DManager
   _items: []
   defaultScale: 1
-  allowAddMarker3DByN: 1
+  allowAddMarker3DByN: 0
   defaultPrefab: {fileID: 0}
 --- !u!114 &753158066
 MonoBehaviour:
@@ -3126,7 +2998,7 @@ MonoBehaviour:
   renderInThread: 0
   resourcesPath: OnlineMapsTiles/{zoom}/{x}/{y}
   streamingAssetsPath: OnlineMapsTiles/{zoom}/{x}/{y}.png
-  showMarkerTooltip: 0
+  showMarkerTooltip: 3
   source: 0
   stopPlayingWhenScriptsCompile: 1
   tooltipBackgroundTexture: {fileID: 2800000, guid: a8d1734e646100c4e83635fecf978e15, type: 3}
@@ -3169,7 +3041,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: OnlineMaps::OnlineMaps.UserLocation
   autoStopUpdateOnInput: 1
   compassThreshold: 5
-  createMarkerInUserLocation: 1
+  createMarkerInUserLocation: 0
   disableEmulatorInPublish: 1
   emulatedCompass: 0
   emulatedLocation:
@@ -4566,6 +4438,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: ccae88281d5c44203ad98f31a85dc880, type: 3}
       propertyPath: m_Name
       value: You
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ccae88281d5c44203ad98f31a85dc880, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ccae88281d5c44203ad98f31a85dc880, type: 3}
       propertyPath: m_IsActive
@@ -6337,7 +6213,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1554216251
 Transform:
   m_ObjectHideFlags: 0
@@ -6396,7 +6272,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5779608150239002450, guid: 063cc896506b947c7b2c2ae3beb5868f, type: 3}
       propertyPath: m_text
-      value: Click on the ground to spawn the wolf
+      value: Point your camera at the ground to meet the wolf
       objectReference: {fileID: 0}
     - target: {fileID: 5779608150239002450, guid: 063cc896506b947c7b2c2ae3beb5868f, type: 3}
       propertyPath: m_margin.w
@@ -6605,30 +6481,40 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapControl
   map: {fileID: 753158066}
+  firstPersonMap: {fileID: 534705171}
   enterDistanceMeters: 5
   exitDistanceMeters: 10
   switchCooldownSeconds: 5
+  arrivalDwellSeconds: 2
+  catalogUrl: 
   xrOriginCamera: {fileID: 1061896045}
   mapCamera: {fileID: 430738980}
   enterXRButton: {fileID: 782929097}
   closeXRButton: {fileID: 1666087463}
+  mapUI: {fileID: 78904647}
   arInteractor: {fileID: 331264286}
   xrCamera: {fileID: 1061896046}
   wolfPrefab: {fileID: 7583761976762421512, guid: 3adf7043711614bc7bd83245a5e5dbc4, type: 3}
   requireHorizontalUpSurface: 1
+  placementTimeoutSeconds: 30
+  wolfSpawnDistanceMeters: 2
+  wolfHeightMeters: 0.9
   audioSource: {fileID: 1836792876}
   markerAudio:
-  - label: Pond
+  - label: 1
     clip: {fileID: 8300000, guid: 4dfac8d264b344ea5b78a0acee81deed, type: 3}
-  - label: Park
+  - label: 2
     clip: {fileID: 8300000, guid: 8479caa0f85de496eb8ab4879f2eecfd, type: 3}
-  - label: Rohsska
+  - label: 3
     clip: {fileID: 8300000, guid: 8479caa0f85de496eb8ab4879f2eecfd, type: 3}
-  - label: Corner
+  - label: 4
     clip: {fileID: 8300000, guid: 4dfac8d264b344ea5b78a0acee81deed, type: 3}
   spawnInstructionUI: {fileID: 100711954}
   wolfActionButton: {fileID: 1261001639}
   wolfAnimatorTriggerName: Action
+  showMapWolf: 1
+  mapWolfHeightMeters: 0.6
+  mapWolfSpeedMetersPerSecond: 1.5
 --- !u!1 &1666087463
 GameObject:
   m_ObjectHideFlags: 0
@@ -6665,7 +6551,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -295, y: 631}
+  m_AnchoredPosition: {x: -460, y: 678}
   m_SizeDelta: {x: 40, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1666087465
@@ -7525,8 +7411,8 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 768, y: 1024}
-  m_ScreenMatchMode: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96

@@ -412,6 +412,9 @@ namespace OnlineMaps
 
         private void OnBuildingRequestFailed(WebService<string> webService)
         {
+            // Retry the latest visible area after transient network failures.
+            if (string.IsNullOrEmpty(requestData)) requestData = osmRequest?.data;
+            lastRequestTime = Time.time + 15;
             if (OnRequestFailed != null)
             {
                 try
@@ -431,6 +434,10 @@ namespace OnlineMaps
             string response = request.response;
             if (response.Length < 300)
             {
+                // Release the completed request even for empty/error responses.
+                if (string.IsNullOrEmpty(requestData)) requestData = osmRequest?.data;
+                lastRequestTime = Time.time + 15;
+                osmRequest = null;
                 if (OnRequestFailed != null)
                 {
                     try

@@ -38,7 +38,7 @@ namespace OnlineMaps.Webservices
             else if (server == OSMOverpassServer.main2) osmURL = "https://z.overpass-api.de/api/interpreter?data=";
             else if (server == OSMOverpassServer.french) osmURL = "https://overpass.openstreetmap.fr/api/interpreter?data=";
             else if (server == OSMOverpassServer.taiwan) osmURL = "https://overpass.nchc.org.tw/api/interpreter?data=";
-            else if (server == OSMOverpassServer.kumiSystems) osmURL = "https://overpass.kumi.systems/api/interpreter?data=";
+            else if (server == OSMOverpassServer.kumiSystems) osmURL = "https://overpass.private.coffee/api/interpreter?data=";
         }
     }
 }

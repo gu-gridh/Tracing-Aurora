@@ -180,7 +180,7 @@ namespace OnlineMaps
             return GetElevationScale(control, rect);
         }
 
-        private static float GetElevationScale(ControlBaseDynamicMesh control, GeoRect rect)
+        public static float GetElevationScale(ControlBaseDynamicMesh control, GeoRect rect)
         {
             Vector2d d = GeoMath.Distances(rect.topLeft, rect.bottomRight);
             d.x = d.x / control.sizeInScene.x * control.width;

@@ -14,13 +14,14 @@ namespace OnlineMapsExamples
         /// Reference to the 3D control (Texture or Tileset). If not specified, the current instance will be used.
         /// </summary>
         public ControlBase3D control;
-        
+
         /// <summary>
         /// Prefab of 3D marker
         /// </summary>
         public GameObject prefab;
 
         private Marker3D locationMarker;
+        private UserLocation userLocation;
 
         private void Start()
         {
@@ -43,7 +44,7 @@ namespace OnlineMapsExamples
             locationMarker.enabled = false;
 
             // Gets User Location Component.
-            UserLocation userLocation = UserLocation.instance;
+            userLocation = UserLocation.instance;
 
             if (!userLocation)
             {
@@ -55,6 +56,16 @@ namespace OnlineMapsExamples
             //Subscribe to the GPS coordinates change
             userLocation.OnLocationChanged += OnLocationChanged;
             userLocation.OnCompassChanged += OnCompassChanged;
+        }
+
+        private void OnDestroy()
+        {
+            if (userLocation)
+            {
+                userLocation.OnLocationChanged -= OnLocationChanged;
+                userLocation.OnCompassChanged -= OnCompassChanged;
+            }
+            if (control && locationMarker != null) control.marker3DManager.Remove(locationMarker);
         }
 
         private void OnCompassChanged(float heading)

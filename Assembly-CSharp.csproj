@@ -42,19 +42,36 @@
     <UnityVersion>6000.2.6f2</UnityVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Analyzer Include="/Users/xbritr/.vscode/extensions/visualstudiotoolsforunity.vstuc-1.2.1/Analyzers/Microsoft.Unity.Analyzers.dll" />
+    <Analyzer Include="/Users/xbritr/.vscode/extensions/visualstudiotoolsforunity.vstuc-1.3.2/Analyzers/Microsoft.Unity.Analyzers.dll" />
     <Analyzer Include="/Applications/Unity/Hub/Editor/6000.2.6f2/Unity.app/Contents/Tools/Unity.SourceGenerators/Unity.SourceGenerators.dll" />
     <Analyzer Include="/Applications/Unity/Hub/Editor/6000.2.6f2/Unity.app/Contents/Tools/Unity.SourceGenerators/Unity.Properties.SourceGenerator.dll" />
     <Analyzer Include="/Applications/Unity/Hub/Editor/6000.2.6f2/Unity.app/Contents/Tools/Unity.SourceGenerators/Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets/Scripts/UI/StoryHUD.cs" />
     <Compile Include="Assets/Scripts/MapControl.cs" />
+    <Compile Include="Assets/Scripts/Story/StoryMapMarkers.cs" />
     <Compile Include="Assets/MobileARTemplateAssets/UI/Scripts/CutoutMaskUI.cs" />
     <Compile Include="Assets/MobileARTemplateAssets/Scripts/ARTemplateMenuManager.cs" />
     <Compile Include="Assets/Scripts/BuildingsReady.cs" />
+    <Compile Include="Assets/Scripts/Story/StoryCatalog.cs" />
+    <Compile Include="Assets/Scripts/Wolf/WolfAnimationDriver.cs" />
+    <Compile Include="Assets/Scripts/Wolf/MapWolfCompanion.cs" />
     <Compile Include="Assets/MobileARTemplateAssets/Scripts/GoalManager.cs" />
+    <Compile Include="Assets/Scripts/UI/MapNavigation.cs" />
+    <Compile Include="Assets/Scripts/UI/MapNavigation.Overview.cs" />
+    <Compile Include="Assets/Scripts/UI/MapNavigation.Gestures.cs" />
+    <Compile Include="Assets/Scripts/MapControl.Authoring.cs" />
+    <Compile Include="Assets/Scripts/UI/AuroraUI.cs" />
+    <Compile Include="Assets/Scripts/UI/StoryAudioPicker.cs" />
+    <Compile Include="Assets/Scripts/UI/AuroraSafeArea.cs" />
     <Compile Include="Assets/Settings/Project Configuration/SceneTemplate_RotateCube.cs" />
+    <Compile Include="Assets/Scripts/Story/StoryContent.cs" />
+    <Compile Include="Assets/Scripts/UI/StoryAuthoringPanel.cs" />
     <Compile Include="Assets/Scripts/MarkerScaleByZoomExample.cs" />
+    <Compile Include="Assets/Scripts/Wolf/WolfVisual.cs" />
+    <Compile Include="Assets/Scripts/Wolf/WolfGroundPlacement.cs" />
+    <Compile Include="Assets/Scripts/Story/StoryNarration.cs" />
     <Compile Include="Assets/Scripts/Marker3D_GPS_Example.cs" />
     <Compile Include="Assets/MobileARTemplateAssets/Scripts/ARPlaneMeshVisualizerFader.cs" />
   </ItemGroup>
@@ -62,6 +79,7 @@
     <None Include="Assets/TextMesh Pro/Shaders/TMPro.cginc" />
     <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader" />
     <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader" />
+    <None Include="Assets/Resources/story-buildings.xml" />
     <None Include="Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader" />
     <None Include="Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc" />
     <None Include="Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader" />
@@ -597,14 +615,6 @@
     </Reference>
     <Reference Include="UnityEditor.Apple.Extensions.Common">
       <HintPath>/Applications/Unity/Hub/Editor/6000.2.6f2/PlaybackEngines/iOSSupport/UnityEditor.Apple.Extensions.Common.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Android.Types">
-      <HintPath>/Applications/Unity/Hub/Editor/6000.2.6f2/PlaybackEngines/AndroidPlayer/Unity.Android.Types.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Android.Gradle">
-      <HintPath>/Applications/Unity/Hub/Editor/6000.2.6f2/PlaybackEngines/AndroidPlayer/Unity.Android.Gradle.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEditor.iOS.Extensions.Xcode">

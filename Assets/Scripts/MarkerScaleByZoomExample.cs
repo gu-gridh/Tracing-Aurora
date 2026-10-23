@@ -1,60 +1,30 @@
+using System.Collections.Generic;
 using OnlineMaps;
 using UnityEngine;
 
 namespace OnlineMapsExamples
 {
-    /// <summary>
-    /// Example of scaling markers when changing zoom.
-    /// </summary>
-    [AddComponentMenu(Utils.ExampleMenuPath + "MarkerScaleByZoomExample")]
+    // Retains the scene's script identity while scaling existing markers instead of adding a test pin.
     public class MarkerScaleByZoomExample : MonoBehaviour
     {
-        /// <summary>
-        /// Reference to the map. If not specified, the current instance will be used.
-        /// </summary>
         public Map map;
-        
-        /// <summary>
-        /// Zoom, when the scale = 1.
-        /// </summary>
         public int defaultZoom = 15;
-
-        /// <summary>
-        /// Instance of marker.
-        /// </summary>
-        private Marker marker;
-
-        /// <summary>
-        /// Init.
-        /// </summary>
+        private readonly Dictionary<Marker2D, float> originalScales = new();
         private void Start()
         {
-            // If map is not specified, use the current instance.
-            if (!map && !(map = Map.instance))
-            {
-                Debug.LogError("Map not found");
-                return;
-            }
-            
-            // Create a new marker.
-            marker = map.marker2DManager.Create(15, 15);
-
-            // Subscribe to change zoom.
+            if (!map) map = Map.instance;
+            if (!map || map.marker2DManager == null) { enabled = false; return; }
+            foreach (var marker in map.marker2DManager.items) originalScales[marker] = marker.scale;
             map.OnZoomChanged += OnChangeZoom;
-
-            // Initial rescale marker.
             OnChangeZoom();
         }
-
-        /// <summary>
-        /// On change zoom.
-        /// </summary>
         private void OnChangeZoom()
         {
-            float originalScale = 1 << defaultZoom;
-            float currentScale = map.view.maxTiles;
-
-            marker.scale = currentScale / originalScale;
+            if (map.view == null) return;
+            float factor = map.view.maxTiles / Mathf.Pow(2, defaultZoom);
+            foreach (var marker in map.marker2DManager.items)
+                if (originalScales.TryGetValue(marker, out float scale)) marker.scale = scale * factor;
         }
+        private void OnDestroy() { if (map) map.OnZoomChanged -= OnChangeZoom; }
     }
 }
