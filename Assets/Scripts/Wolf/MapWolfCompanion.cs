@@ -13,27 +13,26 @@ public class MapWolfCompanion : MonoBehaviour
     private float heading;
     private GameObject markerTemplate;
     private Material ringMaterial;
+    private Mesh ringMesh;
+    private Marker2D overviewWolf;
+    private WolfMapTrail trail;
 
     public void Initialize(MapControl control, UserLocation location)
     {
         owner = control;
         gps = location;
-        markerTemplate = WolfVisual.Create(owner.wolfPrefab, 1, "Map Wolf Template");
-        var ring = new GameObject("Guide base ring").AddComponent<LineRenderer>();
-        ring.transform.SetParent(markerTemplate.transform, false);
-        ringMaterial = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
-        ringMaterial.color = new Color(.95f, .04f, .04f);
-        ring.sharedMaterial = ringMaterial;
-        ring.useWorldSpace = false;
-        ring.loop = true;
-        ring.widthMultiplier = .045f;
-        ring.positionCount = 48;
-        ring.alignment = LineAlignment.View;
-        for (int i = 0; i < ring.positionCount; i++)
+        trail = gameObject.AddComponent<WolfMapTrail>();
+        trail.Initialize(owner);
+        if (owner.wolfMapIcon)
         {
-            float angle = i * Mathf.PI * 2 / ring.positionCount;
-            ring.SetPosition(i, new Vector3(Mathf.Cos(angle) * .65f, .025f, Mathf.Sin(angle) * .65f));
+            overviewWolf = owner.map.marker2DManager.Create(GeoPoint.zero, owner.wolfMapIcon, "Wolf");
+            overviewWolf.align = Align.Center;
+            overviewWolf.scale = 100f / Mathf.Max(owner.wolfMapIcon.width, owner.wolfMapIcon.height);
+            overviewWolf.enabled = false;
         }
+        markerTemplate = WolfVisual.Create(owner.wolfPrefab, 1, "Map Wolf Template");
+        ringMaterial = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { color = Color.red };
+        ringMesh = MapMarkerVisual.CreateRing(markerTemplate.transform, ringMaterial);
         markerTemplate.SetActive(false);
         markerTemplate.transform.SetParent(transform, false);
         var manager = owner.firstPersonMap ? owner.firstPersonMap.marker3DManager : null;
@@ -84,10 +83,20 @@ public class MapWolfCompanion : MonoBehaviour
             if (!item.marker.instance) item.marker.Init(item.manager.container);
             item.marker.enabled = !owner.IsInXRView;
         }
+        if (overviewWolf != null)
+        {
+            overviewWolf.enabled = !owner.IsInXRView;
+            if (overviewWolf.location.Distance(displayed) * 1000 > .1)
+            {
+                overviewWolf.location = displayed;
+                owner.map.Redraw();
+            }
+        }
         double distance = displayed.Distance(target) * 1000;
         if (owner.IsAuthoring || owner.IsInXRView) return;
         float t = guiding ? Mathf.Min(1, Mathf.Max(0.01f, owner.mapWolfSpeedMetersPerSecond) * Time.deltaTime / Mathf.Max(.01f, (float)distance)) : 1 - Mathf.Exp(-Time.deltaTime * 3);
         displayed = new GeoPoint(displayed.x + (target.x - displayed.x) * t, displayed.y + (target.y - displayed.y) * t);
+        trail.Track(displayed);
         foreach (var item in markers)
         {
             if (!item.manager.isActiveAndEnabled || !item.marker.instance) continue;
@@ -96,12 +105,8 @@ public class MapWolfCompanion : MonoBehaviour
             else if (!guiding) item.marker.rotation = heading;
             WolfVisual.SetLayer(item.marker.instance, item.manager.gameObject.layer);
             // Keep the miniature readable even when a geographic 40 cm model is sub-pixel.
-            var camera = owner.mapCamera;
-            var map = owner.firstPersonMap;
-            float distanceToCamera = Vector3.Distance(camera.transform.position, item.marker.instance.transform.position);
-            float sceneHeight = 2 * distanceToCamera * Mathf.Tan(camera.fieldOfView * Mathf.Deg2Rad * .5f) * 60 / Mathf.Max(1, camera.pixelHeight);
-            float metresPerUnit = (float)(map.view.rect.Distances().y * 1000 / ((ControlBaseDynamicMesh)map.control).sizeInScene.y);
-            item.marker.scale = Mathf.Max(owner.mapWolfHeightMeters, sceneHeight * metresPerUnit);
+            item.marker.scale = MapMarkerVisual.ReadableHeight(owner.firstPersonMap, owner.mapCamera,
+                item.marker.instance.transform, owner.mapWolfHeightMeters);
             var animation = item.marker.instance.GetComponent<WolfAnimationDriver>();
             if (!animation) animation = item.marker.instance.AddComponent<WolfAnimationDriver>();
             animation.SetWalking(distance > 0.7);
@@ -114,5 +119,7 @@ public class MapWolfCompanion : MonoBehaviour
         foreach (var item in markers) if (item.manager) item.manager.Remove(item.marker);
         if (markerTemplate) Destroy(markerTemplate);
         if (ringMaterial) Destroy(ringMaterial);
+        if (ringMesh) Destroy(ringMesh);
+        if (owner && owner.map && overviewWolf != null) owner.map.marker2DManager.Remove(overviewWolf);
     }
 }

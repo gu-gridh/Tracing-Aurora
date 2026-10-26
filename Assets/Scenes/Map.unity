@@ -6513,6 +6513,11 @@ MonoBehaviour:
   wolfActionButton: {fileID: 1261001639}
   wolfAnimatorTriggerName: Action
   showMapWolf: 1
+  playerMapIcon: {fileID: 2800000, guid: 290f5dfe8304f43e599d60366ceebf9e, type: 3}
+  playerMapModel: {fileID: 919132149155446097, guid: 686bba57be2da48f0b019719fbb1f80c, type: 3}
+  directionArrowModel: {fileID: 919132149155446097, guid: ff242acca54534a9ebda4fd7ccd7641c, type: 3}
+  wolfMapIcon: {fileID: 2800000, guid: aa043c5c5594b4b7a86eaa72c4e7501f, type: 3}
+  wolfPawTexture: {fileID: 2800000, guid: e3dc36f6ae97b4207b8c4e06dd6d76ba, type: 3}
   mapWolfHeightMeters: 0.6
   mapWolfSpeedMetersPerSecond: 1.5
 --- !u!1 &1666087463

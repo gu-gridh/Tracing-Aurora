@@ -1,4 +1,4 @@
-/*         INFINITY CODE         */
+﻿/*         INFINITY CODE         */
 /*   https://infinity-code.com   */
 
 using System;
@@ -181,7 +181,7 @@ namespace OnlineMaps
 
             building.container = container;
             building.id = way.id;
-            building.initialZoom = map.buffer.lastState.zoom;
+            building.initialZoom = map.view.zoom;
             building.initialSizeInScene = control.sizeInScene;
             building.centerLocation = bounds.center;
             building.centerMercator = bounds.center.ToMercator(map);
@@ -206,7 +206,7 @@ namespace OnlineMaps
             if (roofTriangles == null) roofTriangles = new List<int>();
             else roofTriangles.Clear();
 
-            GeoRect rect = map.buffer.GetCorners().rightFixed;
+            GeoRect rect = map.view.rect;
             // Use this map, not the global overview map, when no elevation manager is attached.
             float elevationScale = control.elevationManager ? control.elevationManager.GetElevationScale(rect) : ElevationManagerBase.GetElevationScale(control, rect);
             baseHeight *= elevationScale;

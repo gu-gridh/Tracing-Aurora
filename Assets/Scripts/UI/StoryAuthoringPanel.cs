@@ -49,7 +49,7 @@ public class StoryAuthoringPanel : MonoBehaviour
         var close = AuroraUI.Button(card.transform, "X", Close);
         var closeRect = (RectTransform)close.transform;
         closeRect.anchorMin = closeRect.anchorMax = closeRect.pivot = Vector2.one;
-        closeRect.anchoredPosition = new Vector2(-12, -12); closeRect.sizeDelta = new Vector2(44, 44);
+        closeRect.anchoredPosition = new Vector2(-12, -12); closeRect.sizeDelta = new Vector2(52, 52);
         body = AuroraUI.Rect("Content", viewport);
         body.anchorMin = new Vector2(0, 1); body.anchorMax = Vector2.one; body.pivot = new Vector2(.5f, 1);
         body.sizeDelta = Vector2.zero; AuroraUI.Vertical(body.gameObject);

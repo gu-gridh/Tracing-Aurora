@@ -1,5 +1,6 @@
 using System.Collections;
 using System.IO;
+using System.Linq;
 using OnlineMaps;
 using UnityEditor;
 using UnityEngine;
@@ -18,6 +19,8 @@ public static class MapExperienceChecks
     private static IEnumerator Check(MapControl owner)
     {
         owner.ExitXRView();
+        float dwell = owner.arrivalDwellSeconds;
+        owner.arrivalDwellSeconds = 10000;
         yield return null;
         var map = owner.firstPersonMap;
         var navigation = Object.FindFirstObjectByType<MapNavigation>();
@@ -41,11 +44,14 @@ public static class MapExperienceChecks
         Assert.IsTrue(start.Distance(map.view.center) > .00001, "Dragging must move the map.");
         navigation.Recenter();
         Assert.IsTrue(System.Math.Abs(owner.Position.x - map.view.center.x) < 1e-9 && System.Math.Abs(owner.Position.y - map.view.center.y) < 1e-9, "Recenter must return to the player.");
+        yield return MapDirectionChecks.Run(owner, navigation);
         var companion = owner.GetComponent<MapWolfCompanion>();
         companion.GuideTo(owner.Catalog.stops[0].Location, owner.Catalog.stops[1]);
         yield return new WaitForSeconds(1);
         bool wolf = false, square = false;
-        foreach (var marker in map.marker3DManager.items)
+        Assert.IsNotNull(owner.playerMapIcon);
+        Assert.IsNotNull(owner.directionArrowModel, "Direction model must be assigned.");
+        foreach (var marker in map.marker3DManager.items.ToArray())
         {
             if (!marker.instance) continue;
             if (marker.instance.GetComponent<WolfAnimationDriver>())
@@ -60,44 +66,28 @@ public static class MapExperienceChecks
                 for (int i = 0; i < rotations.Length; i++)
                     changed |= Quaternion.Angle(rotations[i], skin.bones[i].localRotation) > .1f;
                 Assert.IsTrue(changed, "Walking must animate the bones, not just slide the marker.");
-                Assert.IsNotNull(marker.instance.GetComponentInChildren<LineRenderer>(), "Guide needs a base ring.");
+                Assert.IsNotNull(marker.instance.transform.Find("Base ring"), "Guide needs a base ring.");
                 marker.instance.SetActive(false);
                 marker.instance.SetActive(true);
                 yield return new WaitForSeconds(.2f);
                 Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Walk"), "Walk must resume after marker visibility changes.");
                 Assert.IsTrue(marker.location.Distance(owner.Catalog.stops[0].Location) * 1000 > .5, "The guide must walk after a story.");
             }
-            if (marker.instance.name.Contains("Player square")) square = marker.instance.activeSelf;
+            if (marker.instance.name.Contains("Player peg")) square = marker.instance.activeSelf;
         }
         Assert.IsTrue(wolf, "Map wolf must be visible.");
-        Assert.IsTrue(square, "Player square must be visible.");
+        Assert.IsTrue(square, "Player peg must be visible.");
         companion.StopGuiding();
         var loader = map.GetComponent<Buildings>();
-        var previousPrepare = loader.OnPrepareRequest;
-        string firstQuery = null, movedQuery = null;
-        loader.OnPrepareRequest = (query, topLeft, bottomRight) =>
-        {
-            if (firstQuery == null) firstQuery = query; else movedQuery = query;
-            return query;
-        };
-        var centre = map.view.center;
-        map.view.center = new GeoPoint(centre.x + .01, centre.y);
-        yield return null;
-        map.view.center = new GeoPoint(centre.x + .02, centre.y);
-        yield return null;
-        loader.OnPrepareRequest = previousPrepare;
-        map.view.center = centre;
-        Assert.IsTrue(firstQuery != null && movedQuery != null && firstQuery != movedQuery,
-            "Buildings must request new bounds as the map moves.");
-        for (int i = 0; i < 100 && map.GetComponentsInChildren<BuildingBase>().Length == 0; i++) yield return new WaitForSeconds(.1f);
-        int buildings = map.GetComponentsInChildren<BuildingBase>().Length;
-        Debug.Log($"Live buildings loaded: {buildings}. Network availability is checked separately.");
+        Assert.IsFalse(loader.enabled, "Live buildings are disabled for now.");
+        owner.ExitXRView();
         owner.GetComponent<StoryAuthoringPanel>().Open();
         Assert.IsTrue(owner.IsAuthoring, "Story editor must open.");
         yield return null;
         yield return new WaitForEndOfFrame();
         ScreenCapture.CaptureScreenshot("/tmp/aurora-editor-check.png");
-        File.WriteAllText("/tmp/aurora-map-check.txt", $"PASS: pan, rotate, zoom, recenter, walking bone animation, walk after hide/show, guide ring, dynamic building bounds, story editor. Live buildings: {buildings}.");
-        Debug.Log("Aurora map experience checks passed: " + buildings + " buildings.");
+        File.WriteAllText("/tmp/aurora-map-check.txt", $"PASS: pan, rotate, zoom, recenter, walking bone animation, walk after hide/show, guide ring, buildings disabled, story editor.");
+        owner.arrivalDwellSeconds = dwell;
+        Debug.Log("Aurora map experience checks passed.");
     }
 }

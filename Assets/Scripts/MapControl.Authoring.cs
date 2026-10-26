@@ -4,6 +4,10 @@ using UnityEngine;
 
 public partial class MapControl
 {
+    private StoryStop guideDestination;
+    public StoryStop DirectionStop => guideDestination != null && catalog != null &&
+        catalog.stops.Contains(guideDestination) && !IsCompleted(guideDestination)
+        ? guideDestination : NextStop(position);
     public bool IsAuthoring { get; set; }
     public bool IsBusy => current != null;
     public bool HasLocation => hasPosition;

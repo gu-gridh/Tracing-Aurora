@@ -6,8 +6,8 @@ using UnityEngine.Events;
 // Shared runtime UI primitives: a safe-area canvas, soft cards, readable labels and touch targets.
 public static class AuroraUI
 {
-    public static readonly Color Ink = new(0.07f, 0.13f, 0.17f, 0.96f);
-    public static readonly Color Accent = new(0.32f, 0.78f, 0.68f);
+    public static readonly Color Ink = new(0.91f, 0.94f, 0.99f, 0.68f);
+    public static readonly Color Accent = new(0.43f, 0.47f, 0.65f, 1f);
     private static Sprite rounded;
     public static RectTransform Canvas(string name)
     {
@@ -39,31 +39,46 @@ public static class AuroraUI
         var rect = Rect(name, parent);
         var image = rect.gameObject.AddComponent<Image>();
         image.sprite = Rounded(); image.type = Image.Type.Sliced; image.color = Ink;
+        var edge = rect.gameObject.AddComponent<Outline>();
+        edge.effectColor = new Color(1, 1, 1, .12f); edge.effectDistance = new Vector2(1, -1);
+        var shadow = rect.gameObject.AddComponent<Shadow>();
+        shadow.effectColor = new Color(.12f, .16f, .25f, .05f); shadow.effectDistance = new Vector2(0, -3);
         return image;
     }
     public static TMP_Text Text(Transform parent, string value, float size = 16)
     {
         var rect = Rect("Text", parent);
         var text = rect.gameObject.AddComponent<TextMeshProUGUI>();
-        text.text = value; text.fontSize = size; text.color = Color.white;
+        text.text = value; text.fontSize = size; text.color = new Color(.13f, .17f, .24f);
         text.richText = false; text.raycastTarget = false;
         text.overflowMode = TextOverflowModes.Ellipsis;
         return text;
     }
     public static Button Button(Transform parent, string title, UnityAction action)
     {
-        var card = Card(parent, title); card.color = new Color(0.16f, 0.27f, 0.3f, 1);
+        var card = Card(parent, title); card.color = new Color(.96f, .98f, 1, .65f);
         var button = card.gameObject.AddComponent<Button>(); button.targetGraphic = card;
+        var colors = button.colors;
+        colors.highlightedColor = new Color(.88f, .92f, 1);
+        colors.pressedColor = new Color(.72f, .79f, .94f);
+        colors.fadeDuration = .15f; button.colors = colors;
         button.onClick.AddListener(action);
         var text = Text(card.transform, title); Stretch(text.rectTransform);
         text.alignment = TextAlignmentOptions.Center;
+        if (title == "X" || title == "×")
+        {
+            card.color = new Color(.45f, .47f, .5f, 1);
+            text.color = Color.white;
+            text.text = "×";
+            text.fontSize = 32;
+        }
         Height(card.gameObject, 44);
         return button;
     }
     public static TMP_InputField Field(Transform parent, string caption)
     {
         Height(Text(parent, caption, 13).gameObject, 20);
-        var card = Card(parent, caption); card.color = new Color(0.14f, 0.22f, 0.26f, 1);
+        var card = Card(parent, caption); card.color = new Color(1, 1, 1, .55f);
         Height(card.gameObject, 44);
         var input = card.gameObject.AddComponent<TMP_InputField>();
         var text = Text(card.transform, ""); Stretch(text.rectTransform);

@@ -179,6 +179,8 @@ namespace OnlineMaps
 
         private Dictionary<string, BuildingBase> unusedBuildings;
         private Vector2 lastSizeInScene;
+        private GeoPoint lastCenter;
+        private float lastZoom = -1;
 
         #endregion
 
@@ -234,7 +236,7 @@ namespace OnlineMaps
             if (OnCreateBuilding != null && !OnCreateBuilding(data)) return;
             if (buildings.ContainsKey(data.way.id) || unusedBuildings.ContainsKey(data.way.id)) return;
 
-            int initialZoom = map.buffer.renderState.intZoom;
+            float initialZoom = mapView.zoom;
 
             BuildingBase building = BuildingBuiltIn.Create(this, data.way, data.nodes);
             if (!building) return;
@@ -242,7 +244,7 @@ namespace OnlineMaps
             building.LoadMeta(data.way);
             if (OnBuildingCreated != null) OnBuildingCreated(building);
             unusedBuildings.Add(data.way.id, building);
-            if (Math.Abs(map.buffer.lastState.zoom - initialZoom) > float.Epsilon) UpdateBuildingScale(building);
+            if (Math.Abs(mapView.zoom - initialZoom) > float.Epsilon) UpdateBuildingScale(building);
             building.transform.localScale.Scale(new Vector3(1, heightScale, 1));
         }
 
@@ -483,12 +485,6 @@ namespace OnlineMaps
             topLeft = Vector2Int.zero;
             bottomRight = Vector2Int.zero;
 
-            if (map)
-            {
-                map.OnLocationChanged -= OnMapPositionChanged;
-                map.OnZoomChanged -= OnMapZoomChanged;
-                map.OnLateUpdateAfter -= OnUpdate;
-            }
         }
 
         private void OnEnable()
@@ -497,7 +493,6 @@ namespace OnlineMaps
             mapView = map.view;
             control = map.control as ControlBaseDynamicMesh;
 
-            bool isFirstEnable = !_instance;
             _instance = this;
 
             buildings = new Dictionary<string, BuildingBase>();
@@ -510,20 +505,13 @@ namespace OnlineMaps
             container.transform.localRotation = Quaternion.Euler(Vector3.zero);
             container.transform.localScale = Vector3.one;
 
-            if (!isFirstEnable) Start();
+            container.layer = map.gameObject.layer;
+            _heightScale = heightScale;
+            lastSizeInScene = control.sizeInScene;
+            lastZoom = -1;
         }
 
-        private void OnMapPositionChanged()
-        {
-            needUpdatePosition = true;
-        }
-
-        private void OnMapZoomChanged()
-        {
-            needUpdateScale = true;
-        }
-
-        private void OnUpdate()
+        private void LateUpdate()
         {
             if (sendBuildingsReceived)
             {
@@ -599,22 +587,13 @@ namespace OnlineMaps
             requestData = null;
         }
 
-        private void Start()
-        {
-            _heightScale = heightScale;
-            lastSizeInScene = control.sizeInScene;
-
-            container.layer = map.gameObject.layer;
-
-            map.OnLocationChanged += OnMapPositionChanged;
-            map.OnZoomChanged += OnMapZoomChanged;
-            map.OnLateUpdateAfter += OnUpdate;
-
-            UpdateBuildings();
-        }
-
         private void UpdateBuildings()
         {
+            // Compare this map's live view; do not depend on subscriptions surviving re-enabling.
+            needUpdatePosition |= lastCenter.x != mapView.center.x || lastCenter.y != mapView.center.y;
+            needUpdateScale |= lastZoom != mapView.zoom;
+            lastCenter = mapView.center;
+            lastZoom = mapView.zoom;
             if (!zoomRange.Contains(mapView.zoom))
             {
                 RemoveAllBuildings();
@@ -636,6 +615,7 @@ namespace OnlineMaps
                 topLeft = newTopLeft;
                 bottomRight = newBottomRight;
                 RequestNewBuildings();
+                lastRequestTime = Mathf.Min(lastRequestTime, Time.time - 1);
             }
 
             if (lastRequestTime + requestRate < Time.time) SendRequest();
@@ -732,7 +712,7 @@ namespace OnlineMaps
         {
             Vector3 s = control.sizeInScene;
             Vector3 c = new Vector3(s.x / building.initialSizeInScene.x, 1, s.y / building.initialSizeInScene.y);
-            c.y = (c.x + c.z) / 2 * instance.heightScale;
+            c.y = (c.x + c.z) / 2 * heightScale;
 
             if (Math.Abs(building.initialZoom - mapView.zoom) < float.Epsilon) s = c;
             else if (building.initialZoom < mapView.zoom) s = c * Mathf.Pow(2, mapView.zoom - building.initialZoom);

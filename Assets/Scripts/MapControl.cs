@@ -45,6 +45,11 @@ public partial class MapControl : MonoBehaviour
     public GameObject wolfActionButton;
     public string wolfAnimatorTriggerName = "Action";
     public bool showMapWolf = true;
+    public Texture2D playerMapIcon;
+    public GameObject playerMapModel;
+    public GameObject directionArrowModel;
+    public Texture2D wolfMapIcon;
+    public Texture2D wolfPawTexture;
     [Tooltip("Companion height in geographic metres; independent of the model import scale.")]
     [Min(0.1f)] public float mapWolfHeightMeters = 0.6f;
     [Tooltip("Slow, constant speed toward the next story, in metres per second.")]
@@ -217,6 +222,7 @@ public partial class MapControl : MonoBehaviour
                 PlayerPrefs.SetInt(ProgressKey(current), 1); PlayerPrefs.Save();
                 Status = null;
                 var next = NextStop(current.Location);
+                guideDestination = next;
                 GetComponent<MapWolfCompanion>()?.GuideTo(current.Location, next);
             }
             suppressed = current;
@@ -224,7 +230,8 @@ public partial class MapControl : MonoBehaviour
         if (testingXR && completed)
         {
             Status = null;
-            var next = catalog.stops.Find(stop => stop.id != current.id);
+            var next = catalog.stops.Find(stop => stop.id != current.id && !IsCompleted(stop));
+            guideDestination = next;
             GetComponent<MapWolfCompanion>()?.GuideTo(current.Location, next);
         }
         testingXR = false;

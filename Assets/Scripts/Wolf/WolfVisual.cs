@@ -3,7 +3,7 @@ using UnityEngine;
 // Keep model import scale and pivot offsets out of AR and map placement.
 public static class WolfVisual
 {
-    public static GameObject Create(GameObject prefab, float height, string name)
+    public static GameObject Create(GameObject prefab, float height, string name, bool animate = true)
     {
         var root = new GameObject(name);
         var pivot = new GameObject("Visual").transform;
@@ -12,7 +12,7 @@ public static class WolfVisual
         model.transform.localPosition = Vector3.zero;
         model.transform.localRotation = Quaternion.identity;
         model.SetActive(true);
-        root.AddComponent<WolfAnimationDriver>().Initialize();
+        if (animate) root.AddComponent<WolfAnimationDriver>().Initialize();
         var animator = model.GetComponentInChildren<Animator>();
         if (animator) { animator.Rebind(); animator.Update(0); }
 

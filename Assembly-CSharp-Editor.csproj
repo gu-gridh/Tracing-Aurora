@@ -48,12 +48,14 @@
     <Analyzer Include="/Applications/Unity/Hub/Editor/6000.2.6f2/Unity.app/Contents/Tools/Unity.SourceGenerators/Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets/Editor/MapDirectionChecks.cs" />
     <Compile Include="Assets/Editor/WolfAnimationSetup.cs" />
     <Compile Include="Assets/Editor/WolfVisualChecks.cs" />
     <Compile Include="Assets/Editor/MapExperienceChecks.cs" />
     <Compile Include="Assets/Editor/StoryContentChecks.cs" />
     <Compile Include="Assets/Editor/MapControlEditor.cs" />
     <Compile Include="Assets/Editor/StoryAuthoringWindow.cs" />
+    <Compile Include="Assets/Editor/MapCheckRunner.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

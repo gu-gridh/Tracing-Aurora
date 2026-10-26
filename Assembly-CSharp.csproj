@@ -58,6 +58,7 @@
     <Compile Include="Assets/Scripts/Wolf/WolfAnimationDriver.cs" />
     <Compile Include="Assets/Scripts/Wolf/MapWolfCompanion.cs" />
     <Compile Include="Assets/MobileARTemplateAssets/Scripts/GoalManager.cs" />
+    <Compile Include="Assets/Scripts/UI/MapNavigation.Player.cs" />
     <Compile Include="Assets/Scripts/UI/MapNavigation.cs" />
     <Compile Include="Assets/Scripts/UI/MapNavigation.Overview.cs" />
     <Compile Include="Assets/Scripts/UI/MapNavigation.Gestures.cs" />
@@ -65,8 +66,10 @@
     <Compile Include="Assets/Scripts/UI/AuroraUI.cs" />
     <Compile Include="Assets/Scripts/UI/StoryAudioPicker.cs" />
     <Compile Include="Assets/Scripts/UI/AuroraSafeArea.cs" />
+    <Compile Include="Assets/Scripts/Wolf/WolfMapTrail.cs" />
     <Compile Include="Assets/Settings/Project Configuration/SceneTemplate_RotateCube.cs" />
     <Compile Include="Assets/Scripts/Story/StoryContent.cs" />
+    <Compile Include="Assets/Scripts/UI/MapMarkerVisual.cs" />
     <Compile Include="Assets/Scripts/UI/StoryAuthoringPanel.cs" />
     <Compile Include="Assets/Scripts/MarkerScaleByZoomExample.cs" />
     <Compile Include="Assets/Scripts/Wolf/WolfVisual.cs" />
